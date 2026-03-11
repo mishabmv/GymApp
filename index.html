@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Тренажерка</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="screen-main" class="screen active">
+        <header>Мои тренировки</header>
+        <div id="sync-banner" style="display: none; background: #ff9800; color: white; padding: 12px; text-align: center; font-weight: bold; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.1);" onclick="syncData()">
+            ⚠️ Ожидают отправки: <span id="sync-count">0</span>. Нажми для отправки.
+        </div>
+        <div class="content" id="muscle-groups">
+            <p style="text-align:center; margin-top: 20px;">Загрузка данных...</p>
+        </div>
+    </div>
+    <div id="screen-add" class="screen">
+        <header>
+            <span onclick="showScreen('screen-main')" style="float:left; cursor:pointer;">⬅ Назад</span>
+            Новая запись
+        </header>
+        <div class="content">
+            <label>Группа мышц (на весь суперсет):</label>
+            <select id="select-muscle"></select>
+
+            <div id="exercises-container" style="margin-top: 15px;"></div>
+            
+            <button id="btn-add-exercise" style="width: 100%; padding: 12px; background: #e0e0e0; border: none; border-radius: 8px; font-weight: bold; margin-bottom: 20px; cursor: pointer; color: #333;">+ Добавить упражнение (суперсет)</button>
+
+            <label>Примечание (опционально):</label>
+            <input type="text" id="input-note" placeholder="Например: было тяжело">
+
+            <button id="btn-save" style="margin-top: 25px; background: #28a745; color: white; padding: 15px; border: none; border-radius: 8px; width: 100%; font-size: 18px; font-weight: bold; cursor: pointer;">Сохранить тренировку</button>
+        </div>
+    </div>
+
+    <div id="screen-analytics" class="screen">
+        <header>
+            <span onclick="showScreen('screen-main')" style="float:left; cursor:pointer;">⬅ Назад</span>
+            <span id="analytics-title">Аналитика</span>
+        </header>
+        <div class="content">
+            <h3 style="margin-bottom: 10px; color: #333;">Последняя тренировка</h3>
+            <div id="analytics-last" style="background: white; padding: 15px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 20px;">
+                Загрузка...
+            </div>
+
+            <h3 style="margin-bottom: 10px; color: #333;">Частота упражнений</h3>
+            <div id="analytics-freq" style="background: white; padding: 15px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                Загрузка...
+            </div>
+        </div>
+    </div>
+
+    <div id="screen-exercise-stats" class="screen">
+        <header>
+            <span onclick="showScreen('screen-analytics')" style="float:left; cursor:pointer;">⬅ Назад</span>
+            <span id="stats-title" style="font-size: 16px;">Динамика</span>
+        </header>
+        <div class="content">
+            <div id="stats-container"></div>
+        </div>
+    </div>
+
+    <button id="fab-add">+</button>
+
+    <script src="app.js"></script>
+</body>
+</html>
