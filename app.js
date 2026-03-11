@@ -1,3 +1,10 @@
+// Регистрация Service Worker для работы без интернета
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js')
+    .then(() => console.log('Service Worker успешно зарегистрирован'))
+    .catch(err => console.log('Ошибка Service Worker:', err));
+}
+
 const URL = "https://script.google.com/macros/s/AKfycbzEAf60Jo9s6-5ck14Z2wc7fMD3OHlzR6cEZumJCWzAKE0ysHRoHvbYLfYiNarA-KGCUQ/exec";
 
 let dictionaryData = []; // Сюда сохраним Справочник
@@ -512,4 +519,5 @@ function openExerciseStats(exFullName, muscle) {
     }
 
     container.innerHTML = chartHtml + cardsHtml;
+
 }
